@@ -1,0 +1,8 @@
+[package]
+name = "dnssetter"
+version = "0.1.0"
+edition = "2021"
+description = "Windows DNS setter with flush (egui)"
+
+[dependencies]
+eframe = "0.29"

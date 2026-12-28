@@ -1,0 +1,27 @@
+# Cargo network: mirrors + Schannel workaround.
+#
+# Pick ONE mirror: change `replace-with` to: tuna | ustc | sjtug | rsproxy-sparse
+# To use the official crates.io index (Fastly), comment out BOTH lines under [source.crates-io].
+
+[source.crates-io]
+replace-with = "tuna"
+
+[source.tuna]
+registry = "sparse+https://mirrors.tuna.tsinghua.edu.cn/crates.io-index/"
+
+[source.ustc]
+registry = "sparse+https://mirrors.ustc.edu.cn/crates.io-index/"
+
+[source.sjtug]
+registry = "sparse+https://mirrors.sjtug.sjtu.edu.cn/crates.io-index/"
+
+[source.rsproxy-sparse]
+registry = "sparse+https://rsproxy.cn/index/"
+
+[net]
+retry = 10
+
+[http]
+check-revoke = false
+# Some VPNs reset HTTP/2 multiplexed TLS; Cargo then falls back per-request.
+multiplexing = false
